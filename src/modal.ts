@@ -105,9 +105,12 @@ export class HeadingJumpModal extends Modal {
 			row.createSpan({ cls: 'jth-text', text: node.heading });
 
 			if (node.children.length > 0) {
-				const btn = row.createEl('button', {
+				// A div, not a <button>: Obsidian focuses the first focusable element
+				// when the modal opens, and Enter on a focused button clicks it, which
+				// would expand instead of jump. Keyboard expand is Mod+Enter / →.
+				const btn = row.createDiv({
 					cls: 'jth-expand',
-					attr: { 'aria-label': 'Show sub-headings' },
+					attr: { role: 'button', 'aria-label': 'Show sub-headings' },
 				});
 				btn.createSpan({ cls: 'jth-count', text: String(node.children.length) });
 				setIcon(btn.createSpan({ cls: 'jth-chevron' }), 'chevron-right');
