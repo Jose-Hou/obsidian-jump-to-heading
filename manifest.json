@@ -1,0 +1,9 @@
+{
+	"id": "jump-to-heading",
+	"name": "Jump to Heading",
+	"version": "0.1.0",
+	"minAppVersion": "1.0.0",
+	"description": "Open a centered pop-up and drill down through the current note's headings, level by level, to jump to one.",
+	"author": "Jose Hou",
+	"isDesktopOnly": true
+}

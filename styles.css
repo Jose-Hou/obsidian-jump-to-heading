@@ -1,0 +1,65 @@
+.jth-modal {
+	width: min(560px, 90vw);
+}
+
+.jth-breadcrumb {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	align-items: center;
+	padding-bottom: 8px;
+	margin-bottom: 8px;
+	border-bottom: 1px solid var(--background-modifier-border);
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+.jth-crumb.is-link {
+	cursor: pointer;
+	color: var(--text-accent);
+}
+
+.jth-crumb.is-link:hover {
+	text-decoration: underline;
+}
+
+.jth-list {
+	max-height: 60vh;
+	overflow-y: auto;
+}
+
+.jth-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 8px;
+	border-radius: var(--radius-s);
+	cursor: pointer;
+}
+
+.jth-row.is-selected {
+	background-color: var(--background-modifier-hover);
+}
+
+.jth-key {
+	width: 1.2em;
+	color: var(--text-faint);
+	font-size: var(--font-ui-smaller);
+	text-align: right;
+}
+
+.jth-text {
+	flex: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.jth-count {
+	color: var(--text-faint);
+	font-size: var(--font-ui-smaller);
+}
+
+.jth-jump {
+	padding: 2px 4px;
+}
