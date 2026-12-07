@@ -1,6 +1,6 @@
 # Jump to Heading
 
-An Obsidian plugin. Press a hotkey and a centered pop-up shows the current note's top-level headings. Click a heading to see the headings under it. Click a heading with no sub-headings to jump to it. Every row that has sub-headings also has a jump button, so you can land on a higher-level heading directly.
+An Obsidian plugin. Press a hotkey and a centered pop-up shows the current note's top-level headings. Click a heading to jump to it. A heading with sub-headings has an expand button on its right (showing how many it has); click it to see those sub-headings in the same pop-up, and keep going down.
 
 Levels are relative: a note that starts at H2 shows its H2s first, and skipped levels (H1 → H3) still nest.
 
@@ -9,10 +9,10 @@ Levels are relative: a note that starts at H2 shows its H2s first, and skipped l
 | Key | Action |
 |---|---|
 | ↑ / ↓ | Move the selection |
-| Enter / → | Open the selected heading's sub-headings, or jump if it has none |
-| Cmd/Ctrl+Enter | Jump to the selected heading |
+| Enter | Jump to the selected heading |
+| Cmd/Ctrl+Enter / → | Show the selected heading's sub-headings |
 | Backspace / ← | Up one level |
-| 1–9 | Pick that row |
+| 1–9 | Jump to that row's heading |
 | Esc | Close |
 
 The breadcrumb at the top is clickable too.

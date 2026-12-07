@@ -1,6 +1,6 @@
 {
 	"name": "obsidian-jump-to-heading",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"description": "Obsidian plugin: drill down through a note's headings in a centered pop-up",
 	"main": "main.js",
 	"type": "module",

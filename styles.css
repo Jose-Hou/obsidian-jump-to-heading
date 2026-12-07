@@ -55,11 +55,35 @@
 	white-space: nowrap;
 }
 
-.jth-count {
-	color: var(--text-faint);
-	font-size: var(--font-ui-smaller);
+.jth-expand {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 2px;
+	min-width: 56px;
+	height: 28px;
+	padding: 0 6px 0 10px;
+	border-radius: var(--radius-s);
+	background-color: var(--interactive-normal);
+	box-shadow: none;
+	color: var(--text-muted);
+	cursor: pointer;
 }
 
-.jth-jump {
-	padding: 2px 4px;
+.jth-expand:hover {
+	background-color: var(--interactive-hover);
+	color: var(--text-normal);
+}
+
+.jth-count {
+	font-size: var(--font-ui-small);
+}
+
+.jth-chevron {
+	display: flex;
+}
+
+.jth-chevron svg {
+	width: 18px;
+	height: 18px;
 }

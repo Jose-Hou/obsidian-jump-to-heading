@@ -2,9 +2,9 @@ import { App, Modal, setIcon } from 'obsidian';
 import type { HeadingNode } from './tree';
 
 /**
- * Centered pop-up that drills through a note's heading tree one level at a
- * time. A row with children opens its children; a row without children (or
- * the row's jump button, or Mod+Enter) jumps to that heading.
+ * Centered pop-up over a note's heading tree. Clicking a row (or Enter, or its
+ * number key) jumps to that heading. A row with sub-headings has an expand
+ * button on the right (or Mod+Enter / →) that shows them in the same pop-up.
  */
 export class HeadingJumpModal extends Modal {
 	/** Headings from the root down to the level being shown. Empty = top level. */
@@ -29,13 +29,13 @@ export class HeadingJumpModal extends Modal {
 
 		this.scope.register([], 'ArrowDown', () => this.move(1));
 		this.scope.register([], 'ArrowUp', () => this.move(-1));
-		this.scope.register([], 'ArrowRight', () => this.activate(this.current()));
-		this.scope.register([], 'Enter', () => this.activate(this.current()));
-		this.scope.register(['Mod'], 'Enter', () => this.jump(this.current()));
+		this.scope.register([], 'Enter', () => this.jump(this.current()));
+		this.scope.register(['Mod'], 'Enter', () => this.drill(this.current()));
+		this.scope.register([], 'ArrowRight', () => this.drill(this.current()));
 		this.scope.register([], 'ArrowLeft', () => this.up());
 		this.scope.register([], 'Backspace', () => this.up());
 		for (let n = 1; n <= 9; n++) {
-			this.scope.register([], String(n), () => this.activate(this.items()[n - 1]));
+			this.scope.register([], String(n), () => this.jump(this.items()[n - 1]));
 		}
 
 		this.render();
@@ -64,15 +64,12 @@ export class HeadingJumpModal extends Modal {
 		return false;
 	}
 
-	private activate(node: HeadingNode | undefined): false {
-		if (!node) return false;
-		if (node.children.length > 0) {
-			this.path.push(node);
-			this.selected = 0;
-			this.render();
-		} else {
-			this.jump(node);
-		}
+	/** Shows the node's sub-headings. Does nothing for a heading without any. */
+	private drill(node: HeadingNode | undefined): false {
+		if (!node || node.children.length === 0) return false;
+		this.path.push(node);
+		this.selected = 0;
+		this.render();
 		return false;
 	}
 
@@ -108,19 +105,19 @@ export class HeadingJumpModal extends Modal {
 			row.createSpan({ cls: 'jth-text', text: node.heading });
 
 			if (node.children.length > 0) {
-				row.createSpan({ cls: 'jth-count', text: String(node.children.length) });
 				const btn = row.createEl('button', {
-					cls: 'jth-jump clickable-icon',
-					attr: { 'aria-label': 'Jump to this heading' },
+					cls: 'jth-expand',
+					attr: { 'aria-label': 'Show sub-headings' },
 				});
-				setIcon(btn, 'corner-down-right');
+				btn.createSpan({ cls: 'jth-count', text: String(node.children.length) });
+				setIcon(btn.createSpan({ cls: 'jth-chevron' }), 'chevron-right');
 				btn.addEventListener('click', (evt) => {
 					evt.stopPropagation();
-					this.jump(node);
+					this.drill(node);
 				});
 			}
 
-			row.addEventListener('click', () => this.activate(node));
+			row.addEventListener('click', () => this.jump(node));
 			row.addEventListener('mousemove', () => {
 				if (this.selected !== i) {
 					this.selected = i;
