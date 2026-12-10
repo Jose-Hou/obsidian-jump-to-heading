@@ -2,17 +2,20 @@
 
 An Obsidian plugin. Press a hotkey and a centered pop-up shows the current note's top-level headings. Click a heading to jump to it. A heading with sub-headings has an expand button on its right (showing how many it has); click it to see those sub-headings in the same pop-up, and keep going down.
 
+Or just type: the search box at the top fuzzy-matches every heading in the note, at any level, and shows each match with its path. Clear the box to go back to the level you were browsing.
+
 Levels are relative: a note that starts at H2 shows its H2s first, and skipped levels (H1 → H3) still nest.
 
 ## Keys
 
 | Key | Action |
 |---|---|
+| Type | Search all headings in the note |
 | ↑ / ↓ | Move the selection |
 | Enter | Jump to the selected heading |
-| Cmd/Ctrl+Enter / → | Show the selected heading's sub-headings |
-| Backspace / ← | Up one level |
-| 1–9 | Jump to that row's heading |
+| Cmd/Ctrl+Enter | Show the selected heading's sub-headings |
+| → | Same as Cmd/Ctrl+Enter, when the search box is empty |
+| Backspace / ← | Up one level, when the search box is empty |
 | Esc | Close |
 
 The breadcrumb at the top is clickable too.
@@ -27,7 +30,7 @@ Not in the community plugin list. Build it (see below), then copy `main.js`, `ma
 
 ```sh
 npm install
-npm test        # unit tests for the heading tree
+npm test        # unit tests for the heading tree and search
 npm run build   # type-check + bundle to main.js
 npm run deploy  # build, then copy main.js / manifest.json / styles.css into the vault
 ```
